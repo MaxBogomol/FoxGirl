@@ -35,7 +35,7 @@ test:
 	echo $(CSOURCES)
 
 $(OBJDIR)/%.c:	$(RESDIR)/%.png
-	$(eval FLAGS := $(shell grep "$$(basename $<)" $(RESDIR)/sprites_config.txt | cut -d':' -f2))
+	$(eval FLAGS := $(shell grep "$$(basename $<)" $(RESDIR)/sprites.txt | cut -d':' -f2))
 	$(PNG2ASSET) $< -c $@ $(FLAGS)
 
 # Compile .c files in "src/" to .o object files
