@@ -101,7 +101,7 @@ void main(void) {
         if (coll) {
             player.onGround = true;
             player.coyoteTime = 8;
-            if (player.state != PLAYER_STATE_IDLE || player.state != PLAYER_STATE_RUN) player.state = PLAYER_STATE_IDLE;
+            if (player.state != PLAYER_STATE_IDLE && player.state != PLAYER_STATE_RUN) player.state = PLAYER_STATE_IDLE;
         } else {
             player.onGround = false;
             if (player.state != PLAYER_STATE_JUMP) player.state = PLAYER_STATE_FALL;
@@ -119,23 +119,27 @@ void main(void) {
         bool moved = false;
         if (keys & J_LEFT) {
             if (player.state != PLAYER_STATE_CROUCH) {
-                player.vx -= player.onGround ? 5 : 2;
+                int8_t accel = player.onGround ? 5 : 2;
+                if (player.vx > 0 && player.onGround) accel += 3; 
+                player.vx -= accel;
                 if (player.vx < -50) player.vx = -50;
-                player.spriteFlip = true;
                 if (player.onGround) player.state = PLAYER_STATE_RUN;
                 moved = true;
                 friction = false;
             }
+            player.spriteFlip = true;
         }
         if (keys & J_RIGHT) {
             if (player.state != PLAYER_STATE_CROUCH) {
-                player.vx += player.onGround ? 5 : 2;
+                int8_t accel = player.onGround ? 5 : 2;
+                if (player.vx < 0 && player.onGround) accel += 3; 
+                player.vx += accel;
                 if (player.vx > 50) player.vx = 50;
-                player.spriteFlip = false;
                 if (player.onGround) player.state = PLAYER_STATE_RUN;
                 moved = true;
                 friction = false;
             }
+            player.spriteFlip = false;
         }
         if (!moved && player.state == PLAYER_STATE_RUN) {
             player.state = PLAYER_STATE_IDLE;
@@ -149,6 +153,7 @@ void main(void) {
                 player.vy = -140;
                 player.jump = true;
                 player.jumpBuffer = 0;
+                player.coyoteTime = 0;
                 player.jumpTick = (keys & J_A) ? 20 : 0;
                 player.state = PLAYER_STATE_JUMP;
             }
