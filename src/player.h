@@ -35,5 +35,6 @@ typedef struct {
 
 extern Player player;
 
-void playerTick(void);
+void playerInit(Player* player);
+void playerTick(Player* player);
 void playerSpriteTick(Player* player);
